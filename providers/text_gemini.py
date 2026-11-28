@@ -68,6 +68,12 @@ class GeminiTextProvider(TextProvider):
     @property
     def client(self):
         self._ensure_configured()
+        try:
+            from google import generativeai
+            if hasattr(generativeai, "Client"):
+                return generativeai.Client(api_key=self.api_key)
+        except Exception:
+            pass
         from google import genai
         return genai.Client(api_key=self.api_key)
 
